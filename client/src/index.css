@@ -214,3 +214,60 @@ h1,h2,h3,p { margin:0; } h1 { max-width:780px; font-size:clamp(54px,7.2vw,108px)
    the old CSS transform declarations are dead weight removed to avoid
    two systems fighting over the same property. border-color still applies. */
 .dashboard-card:hover { border-color:rgba(232,87,26,.6); }
+/* Keep the "Scroll to explore" cue clear of the hero buttons by anchoring it bottom-right. */
+.scroll-cue { left: auto; right: 0; }
+
+/* ---- Zorbit Ledger case study ---- */
+.ledger-section { padding:64px 0 24px; border-top:1px solid var(--line); }
+.ledger-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+.ledger-facts > div { background:var(--surface); padding:18px 20px; }
+.ledger-facts span { display:block; color:var(--orange); font:10px 'IBM Plex Mono',monospace; letter-spacing:.12em; margin-bottom:6px; }
+.ledger-facts strong { font-weight:500; font-size:15px; color:var(--warm); }
+.ledger-toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+.ledger-toc a { padding:7px 14px; border:1px solid var(--line); color:var(--muted); font:11px 'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.08em; transition:color .2s,border-color .2s; }
+.ledger-toc a:hover { color:var(--warm); border-color:var(--orange); }
+.ledger-page section[id] { scroll-margin-top:90px; }
+.ledger-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:36px; }
+.ledger-cards article { background:var(--surface); padding:24px; }
+.ledger-cards h3 { font-size:16px; font-weight:600; margin:0 0 8px; color:var(--warm); }
+.ledger-cards p { margin:0; color:var(--muted); font-size:14px; line-height:1.65; }
+.ledger-pains article { border-left:2px solid var(--orange); }
+.ledger-table-wrap { overflow-x:auto; border:1px solid var(--line); margin-top:36px; }
+.ledger-table { width:100%; min-width:760px; border-collapse:collapse; background:var(--surface); }
+.ledger-table th,.ledger-table td { text-align:left; vertical-align:top; padding:15px 18px; font-size:14px; line-height:1.55; border-bottom:1px solid var(--line); }
+.ledger-table thead th { background:var(--surface-2); font:11px 'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.ledger-table thead th:last-child { color:var(--orange); }
+.ledger-table tbody th { width:22%; font-weight:600; color:var(--warm); }
+.ledger-table td { width:36%; color:var(--muted); }
+.ledger-table td:last-child { width:42%; color:var(--warm); background:rgba(232,87,26,.06); }
+.ledger-table tr:last-child th,.ledger-table tr:last-child td { border-bottom:0; }
+.ledger-shots { display:grid; gap:56px; margin-top:44px; }
+.ledger-shots figure { margin:0; border:1px solid var(--line); background:var(--surface); }
+.ledger-shots img { display:block; width:100%; height:auto; }
+.ledger-shots figcaption { padding:20px 24px 26px; border-top:1px solid var(--line); }
+.ledger-shots figcaption span { color:var(--orange); font:10px 'IBM Plex Mono',monospace; letter-spacing:.12em; }
+.ledger-shots figcaption h3 { margin:6px 0 8px; font-size:20px; font-weight:600; }
+.ledger-shots figcaption p { margin:0; color:var(--muted); font-size:14.5px; line-height:1.65; max-width:760px; }
+.ledger-steps { list-style:none; counter-reset:ledger; margin:26px 0 0; padding:0; display:grid; gap:1px; background:var(--line); border:1px solid var(--line); }
+.ledger-steps li { counter-increment:ledger; position:relative; background:var(--surface); padding:20px 22px 20px 70px; }
+.ledger-steps li::before { content:counter(ledger,decimal-leading-zero); position:absolute; left:22px; top:20px; color:var(--orange); font:12px 'IBM Plex Mono',monospace; }
+.ledger-steps h3 { margin:0 0 4px; font-size:16px; font-weight:600; }
+.ledger-steps p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+.ledger-lede { color:var(--muted); font-size:16px; margin:18px 0 0; max-width:640px; }
+.ledger-peace .ledger-cards article { background:linear-gradient(135deg,rgba(232,87,26,.09),var(--surface) 60%); }
+.ledger-pullquote { margin:34px 0 0; padding-left:20px; border-left:2px solid var(--orange); font-size:20px; line-height:1.5; color:var(--warm); max-width:720px; }
+.ledger-faq { margin-top:34px; border:1px solid var(--line); }
+.ledger-faq details { background:var(--surface); border-bottom:1px solid var(--line); }
+.ledger-faq details:last-child { border-bottom:0; }
+.ledger-faq summary { cursor:pointer; list-style:none; padding:18px 22px; font-weight:600; font-size:15px; position:relative; }
+.ledger-faq summary::-webkit-details-marker { display:none; }
+.ledger-faq summary::after { content:"+"; position:absolute; right:22px; color:var(--orange); font-size:20px; line-height:1; }
+.ledger-faq details[open] summary::after { content:"\2212"; }
+.ledger-faq details p { margin:0; padding:0 22px 20px; color:var(--muted); font-size:14.5px; line-height:1.65; max-width:760px; }
+.ledger-cta-secondary { margin-left:10px; }
+@media (max-width:800px) {
+  .ledger-section { padding:48px 0 16px; }
+  .ledger-shots { gap:36px; }
+  .ledger-steps li { padding-left:58px; }
+  .ledger-cta-secondary { margin:12px 0 0; }
+}

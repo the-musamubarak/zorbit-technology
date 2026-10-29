@@ -9,6 +9,7 @@ import AboutUs from "./pages/AboutUs";
 import CaseStudy from "./pages/CaseStudy";
 import Founder from "./pages/Founder";
 import Home from "./pages/Home";
+import LedgerCaseStudy from "./pages/LedgerCaseStudy";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/about"} component={AboutUs} />
       <Route path={"/founder"} component={Founder} />
+      <Route path={"/case-studies/zorbit-ledger"} component={LedgerCaseStudy} />
       <Route path={"/case-studies/:slug"} component={CaseStudy} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

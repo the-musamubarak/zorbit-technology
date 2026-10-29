@@ -13,6 +13,11 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
+  server: {
+    host: "127.0.0.1",
+    port: 5500,
+    strictPort: true,
+  },
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
