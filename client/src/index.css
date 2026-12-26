@@ -173,6 +173,12 @@ h3, dt { font-size: 1.25rem; font-weight: 620; line-height: 1.3; letter-spacing:
 
 /* Product tour and comparison */
 .screen { width: 100%; border-radius: 8px; outline: 1px solid var(--line-light); }
+.screen-phone { display: block; max-width: 22rem; margin-inline: auto; }
+.logins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.split h2 + p { margin-top: 1.25rem; }
+.logins p, .logins dt { color: var(--muted); }
+.logins dl { margin-top: 1rem; }
+.logins dd { margin-bottom: 0.5rem; font-weight: 620; overflow-wrap: anywhere; }
 .tour { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--gap); margin-top: 3rem; }
 .tour-tabs { display: grid; align-content: start; }
 .tour-tabs button { min-height: 3rem; padding: 0.7rem 0.9rem; border: 0; border-radius: 6px; background: none; line-height: 1.3; text-align: left; cursor: pointer; }
@@ -232,6 +238,7 @@ h3, dt { font-size: 1.25rem; font-weight: 620; line-height: 1.3; letter-spacing:
 }
 
 @media (max-width: 600px) {
+  .logins { grid-template-columns: minmax(0, 1fr); }
   .actions .button { flex: 1 1 100%; }
   .process, .facts-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .process li { display: grid; grid-template-columns: 2.75rem 1fr; }

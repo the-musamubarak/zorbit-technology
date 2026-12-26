@@ -110,5 +110,41 @@
  "/images/zorbit-ledger/crop-profit.webp": [
   618,
   128
+ ],
+ "/images/ledger-online/login.webp": [
+  1440,
+  1012
+ ],
+ "/images/ledger-online/phone-debts.webp": [
+  585,
+  1266
+ ],
+ "/images/ledger-online/phone-expiry.webp": [
+  585,
+  1266
+ ],
+ "/images/ledger-online/phone-imei.webp": [
+  585,
+  1266
+ ],
+ "/images/ledger-online/phone-products.webp": [
+  585,
+  1266
+ ],
+ "/images/ledger-online/phone-receipt.webp": [
+  585,
+  1266
+ ],
+ "/images/ledger-online/reports.webp": [
+  1440,
+  1012
+ ],
+ "/images/ledger-online/sell.webp": [
+  1440,
+  1012
+ ],
+ "/images/ledger-online/today.webp": [
+  1440,
+  1012
  ]
 }

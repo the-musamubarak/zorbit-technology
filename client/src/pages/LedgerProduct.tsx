@@ -1,31 +1,24 @@
 import ClosingCta from "@/components/ClosingCta";
-import { Img } from "@/components/Img";
 import SiteShell from "@/components/SiteShell";
-import { compare, faqs, features, shots } from "@/data/ledger";
-import { WHATSAPP } from "@/data/site";
-import { useState } from "react";
+import Tour from "@/components/Tour";
+import { compare, demoLogins, demoShots, faqs, features } from "@/data/ledger";
+import { LEDGER_DEMO, WHATSAPP } from "@/data/site";
 import { Link } from "wouter";
 
-const tour = shots.slice(1);
-const tabs = ["Dashboard", "New sale", "Products", "Categories", "Purchases", "Customers", "Reports", "Staff access"];
-
 export default function LedgerProduct() {
-  const [active, setActive] = useState(0);
-  const [file, alt, title, text] = tour[active];
-
   return (
     <SiteShell
-      title="Zorbit Ledger | Offline stock, sales and debt software for shops"
-      description="Desktop software for Nigerian shops. Track stock, sales, profit and customer debts on one Windows computer, with no internet and no subscription."
+      title="Zorbit Ledger | Stock, sales and debt software for shops"
+      description="Track stock, sales, profit and customer debts, online or offline. Try the live demo with owner and staff logins."
     >
       <section className="page-head">
         <div className="shell head-split">
           <h1>Zorbit Ledger runs the books while you run the shop.</h1>
           <div>
-            <p>Stock, sales, profit and customer debts on one Windows computer. No internet and no subscription.</p>
+            <p>Stock, sales, profit and customer debts. Use it online from any phone, or offline on one Windows computer.</p>
             <div className="actions">
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="button button-primary">Ask for a demo on WhatsApp</a>
-              <a href="#tour" className="button button-outline">See the screens</a>
+              <a href={LEDGER_DEMO} target="_blank" rel="noreferrer" className="button button-primary">Try the live demo</a>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="button button-outline">Message us on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -34,16 +27,25 @@ export default function LedgerProduct() {
       <section className="section on-white" id="tour">
         <div className="shell">
           <h2>Look around</h2>
-          <div className="tour">
-            <div className="tour-tabs" role="group" aria-label="Zorbit Ledger screens">
-              {tour.map((shot, index) => (
-                <button type="button" key={shot[0]} aria-pressed={index === active} onClick={() => setActive(index)}>{tabs[index]}</button>
-              ))}
-            </div>
-            <figure aria-live="polite">
-              <Img key={file} src={`/images/zorbit-ledger/${file}`} alt={alt} className="screen" eager />
-              <figcaption><b>{title}.</b> {text}</figcaption>
-            </figure>
+          <Tour shots={demoShots} />
+        </div>
+      </section>
+
+      <section className="section on-dark">
+        <div className="shell split">
+          <div>
+            <h2>Log in and try it</h2>
+            <p>Record a sale, add a debt, then see what your staff would see. It is a made-up shop, so nothing can go wrong and nothing is saved.</p>
+            <div className="actions"><a href={LEDGER_DEMO} target="_blank" rel="noreferrer" className="button button-primary">Open the demo</a></div>
+          </div>
+          <div className="logins">
+            {demoLogins.map(([who, email, password, about]) => (
+              <div key={who}>
+                <h3>{who}</h3>
+                <p>{about}</p>
+                <dl><dt>Email</dt><dd>{email}</dd><dt>Password</dt><dd>{password}</dd></dl>
+              </div>
+            ))}
           </div>
         </div>
       </section>

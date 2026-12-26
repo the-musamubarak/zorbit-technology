@@ -1,7 +1,8 @@
 import ClosingCta from "@/components/ClosingCta";
 import { Img } from "@/components/Img";
 import SiteShell from "@/components/SiteShell";
-import { day, decisions, facts, pains, peace } from "@/data/ledger";
+import Tour from "@/components/Tour";
+import { day, decisions, facts, pains, peace, shots } from "@/data/ledger";
 import { Link } from "wouter";
 
 /** SUMC Security Doors: the client story behind Zorbit Ledger. Product detail lives on /zorbit-ledger. */
@@ -52,6 +53,13 @@ export default function LedgerCaseStudy() {
         </div>
       </section>
 
+      <section className="section on-white">
+        <div className="shell">
+          <h2>The screens they use</h2>
+          <Tour shots={shots.slice(1)} />
+        </div>
+      </section>
+
       <section className="section on-light">
         <div className="shell">
           <h2>What it gives the owner</h2>
@@ -63,7 +71,7 @@ export default function LedgerCaseStudy() {
         <div className="shell">
           <h2>Built for a small business in Nigeria</h2>
           <dl className="facts-grid">{decisions.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
-          <p className="aside-line">Built with Electron, React, TypeScript and SQLite. <Link href="/zorbit-ledger">See every screen and feature</Link></p>
+          <p className="aside-line">Built with Electron, React, TypeScript and SQLite. <Link href="/zorbit-ledger">See what Zorbit Ledger does today, and try the demo</Link></p>
         </div>
       </section>
       <ClosingCta title="Could this work in your shop?" text="Tell us what you sell and how you keep records now. We will show you what the move would look like." />

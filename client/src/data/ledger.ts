@@ -1,4 +1,24 @@
+import type { Shot } from "@/components/Tour";
+
 /** Zorbit Ledger copy, shared by the product page and the SUMC case study. */
+
+/** The demo opens only a made-up shop in the visitor's own browser. */
+export const demoLogins = [
+  ["Owner", "owner@example.com", "ledger-owner", "Sees profit, cost prices, reports and staff."],
+  ["Staff", "staff@example.com", "ledger-staff", "Sells and records payments, without seeing cost prices or profit."],
+];
+
+const online = (file: string) => `/images/ledger-online/${file}.webp`;
+export const demoShots: Shot[] = [
+  { tab: "Today", src: online("today"), alt: "Zorbit Ledger Today page with sales, money received, profit and debts", title: "The whole day on one page", text: "What sold, what was paid, today's profit and who owes you, with goods that are running low." },
+  { tab: "Sell", src: online("sell"), alt: "A sale with one carton of noodles, two loose packs and a mudu of beans", title: "Sell a carton, a few pieces, or both", text: "Stock is counted in pieces, so opening a carton never confuses the numbers." },
+  { tab: "IMEI numbers", src: online("phone-imei"), phone: true, alt: "Payment page on a phone, with the IMEI of the phone being sold", title: "Every phone has its number", text: "The IMEI goes on the sale, so a warranty claim takes one search to check." },
+  { tab: "WhatsApp receipts", src: online("phone-receipt"), phone: true, alt: "A recorded sale with a button to send the receipt on WhatsApp", title: "Send the receipt on WhatsApp", text: "The goods, amount paid and balance are already typed out." },
+  { tab: "Debts", src: online("phone-debts"), phone: true, alt: "Debts page listing who owes, how much and for how long", title: "Know who owes you", text: "Each debt shows its age and part payments, with a WhatsApp reminder ready to send." },
+  { tab: "Expiry dates", src: online("phone-expiry"), phone: true, alt: "List of goods that have expired or expire soon", title: "Sell it before it expires", text: "Ledger warns you 30 days ahead." },
+  { tab: "Products", src: online("phone-products"), phone: true, alt: "Product list with piece prices, carton prices and expiry dates", title: "Prices and stock in your pocket", text: "Each product shows its piece price, carton price, stock left and expiry date." },
+  { tab: "Reports", src: online("reports"), alt: "Reports page with three months of sales, profit and top products", title: "Reports for any dates", text: "Sales, profit, best sellers and returned goods, with downloads for Excel." },
+];
 export const facts = [
   ["CLIENT", "Alhaji Usman, SUMC Security Doors"],
   ["LOCATION", "Panteka, Kaduna, Nigeria"],
@@ -40,11 +60,14 @@ export const features = [
   ["Supplier purchases", "Stock arriving from suppliers is recorded and added to inventory automatically, with a full history."],
   ["Customers and debtors", "See who owes what, how much has been paid, and mark balances paid as customers settle them."],
   ["Returns and receipts", "Returns are recorded with reasons and reflected in net revenue and profit, and sales keep a receipt trail."],
+  ["Cartons and pieces", "Buy by the carton and sell by the carton or the piece. Stock, cost and profit are worked out for you."],
+  ["IMEI, barcodes and expiry", "Record the IMEI of each phone sold, scan barcodes, and get a warning before goods expire."],
+  ["WhatsApp receipts", "Send the customer a receipt after a sale, or a reminder when they owe."],
   ["Reports and exports", "Any date range, daily or monthly trends, revenue by category, profit by product and receivables aging, exportable to CSV."],
   ["Owner and staff roles", "The owner controls accounts. Staff can sell and look up stock without seeing cost prices."],
 ];
 
-export const shots = [
+const screens = [
   ["01-login.webp", "Zorbit Ledger login screen", "Secure sign-in", "Every person signs in with their own account. Accounts are created by the owner from Manage Users, so only people he approves can open the system, and every action is tied to a name."],
   ["02-dashboard.webp", "Zorbit Ledger dashboard with sales, receivables, stock alerts and profit", "Dashboard: the whole shop in one glance", "Today's sales, outstanding receivables, low-stock items, the value of the stock on the shelf and estimated profit or loss for the day, with recent sales, best sellers this week and sales by staff member underneath."],
   ["03-new-sale.webp", "Zorbit Ledger new sale screen with product search and cart", "Recording a sale", "Search the catalogue, build the cart, choose the customer and payment method and enter the amount paid. The total and the balance due are worked out automatically, and stock drops the moment the sale is completed."],
@@ -55,6 +78,9 @@ export const shots = [
   ["08-reports.webp", "Zorbit Ledger reports with revenue by category, best sellers, profit by product and receivables aging", "Reports that answer real questions", "Revenue by category, best sellers, profit by product and receivables aging for any date range, plus returns and the reasons for them. Sales, returns and aging can be exported to CSV for Excel."],
   ["09-users.webp", "Zorbit Ledger manage users screen", "Owner and staff access", "The admin adds staff accounts, promotes or deactivates users and controls who can administer the store."],
 ];
+const tabs = ["Login", "Dashboard", "New sale", "Products", "Categories", "Purchases", "Customers", "Reports", "Staff access"];
+/** The version made for SUMC Security Doors. */
+export const shots: Shot[] = screens.map(([file, alt, title, text], i) => ({ tab: tabs[i], src: `/images/zorbit-ledger/${file}`, alt, title, text }));
 
 export const day = [
   ["Open the shop, open the dashboard", "Before the first customer arrives, the owner sees yesterday's activity, what is outstanding and which items are running low. No books are opened."],
@@ -84,11 +110,12 @@ export const decisions = [
 ];
 
 export const faqs = [
-  ["Does Zorbit Ledger need internet?", "No. It runs on your own computer and stores everything in a local database, so you can record sales and check stock with no connection."],
+  ["Does Zorbit Ledger need internet?", "The online version does, and works on any phone or computer. The offline version runs on one Windows computer and needs no connection."],
+  ["Can I try it first?", "Yes. The demo opens a sample phone, grocery or building shop with owner and staff logins. Nothing you do there is saved."],
   ["Who is it for?", "Shops and small businesses that sell physical products and often sell on credit, and that currently rely on notebooks, memory or scattered spreadsheets."],
   ["Can I sell on credit and track debts?", "Yes. Part-payments are recorded against the customer, and the Customers screen lists every unpaid balance until it is marked paid."],
   ["Can staff see my cost prices?", "No. Staff accounts can sell and look up stock, but cost prices and profit figures are visible to admins only."],
   ["Can I track more than one product line?", "Yes. You create categories for each line and choose which details each one collects. SUMC uses door categories, and a line such as wallpaper can be added the same way."],
   ["Can I get my data into Excel?", "Yes. Sales, returns and receivables aging can be exported to CSV, which Excel opens directly."],
-  ["How is it delivered?", "As a Windows installer you run on the shop's computer. Contact us to talk through your setup."],
+  ["How is it delivered?", "Online, you log in on a website. Offline, you get an installer for the shop's Windows computer. Message us and we will help you choose."],
 ];

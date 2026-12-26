@@ -2,7 +2,7 @@ import { Img } from "@/components/Img";
 import InquiryForm from "@/components/InquiryForm";
 import PaperToScreen from "@/components/PaperToScreen";
 import SiteShell from "@/components/SiteShell";
-import { EMAIL, WHATSAPP } from "@/data/site";
+import { EMAIL, LEDGER_DEMO, WHATSAPP } from "@/data/site";
 import { projects } from "@/data/work";
 import { Link } from "wouter";
 
@@ -39,16 +39,16 @@ export default function Home() {
   return (
     <SiteShell
       title="Zorbit Technology | Shop software, online stores and dashboards"
-      description="Zorbit Ledger tracks stock, sales, profit and customer debts without internet. Zorbit Technology also builds online stores, websites, apps and Power BI dashboards in Nigeria."
+      description="Zorbit Ledger tracks stock, sales, profit and customer debts, online or offline. Zorbit Technology also builds online stores, websites, apps and Power BI dashboards in Nigeria."
     >
       <section className="hero">
         <div className="shell">
           <h1><span>Close the notebook.</span> <span>See your whole shop.</span></h1>
           <div className="hero-lede">
-            <p>Zorbit Ledger keeps your stock, sales, profit and customer debts on one Windows computer. It works without internet.</p>
+            <p>Zorbit Ledger keeps your stock, sales, profit and customer debts in one place. Use it online from any phone, or offline on one Windows computer.</p>
             <div className="actions">
-              <Link href="/zorbit-ledger" className="button button-primary">See Zorbit Ledger</Link>
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="button button-outline">Message us on WhatsApp</a>
+              <a href={LEDGER_DEMO} target="_blank" rel="noreferrer" className="button button-primary">Try the live demo</a>
+              <Link href="/zorbit-ledger" className="button button-outline">See Zorbit Ledger</Link>
             </div>
           </div>
           <PaperToScreen />

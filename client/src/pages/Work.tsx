@@ -4,7 +4,7 @@ import SiteShell from "@/components/SiteShell";
 import { dashboards, projects } from "@/data/work";
 import { Link } from "wouter";
 
-const ledger = { slug: "zorbit-ledger", name: "Zorbit Ledger", kind: "Offline stock, sales and debt software", cover: "/images/zorbit-ledger/02-dashboard.webp" };
+const ledger = { slug: "zorbit-ledger", name: "Zorbit Ledger", kind: "Stock, sales and debt software", cover: "/images/zorbit-ledger/02-dashboard.webp" };
 const order = ["iconium", "writers-support-services", "universal-skill-academy", "topup-hub", "inventory-software"];
 const work = [ledger, ...order.map((slug) => projects.find((project) => project.slug === slug)!)];
 
