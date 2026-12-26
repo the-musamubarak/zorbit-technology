@@ -55,6 +55,44 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section on-white" id="ledger">
+        <div className="shell">
+          <h2>Zorbit Ledger comes in two versions.</h2>
+          <p className="intro">The same shop book, online or offline. Choose by how your shop works.</p>
+          <div className="versions">
+            <article>
+              <div className="version-shot">
+                <Img src="/images/ledger-online/today.webp" alt="Online Ledger on a computer, with the day's sales, profit and debts" />
+                <Img src="/images/ledger-online/phone-receipt.webp" alt="Online Ledger on a phone, with a sale recorded and a WhatsApp receipt ready to send" />
+              </div>
+              <h3>Ledger Online</h3>
+              <p>For owners who want to see the shop from anywhere, and staff who sell on their phones.</p>
+              <dl>
+                <div><dt>Works on</dt><dd>Any phone or computer</dd></div>
+                <div><dt>Internet</dt><dd>Needed</dd></div>
+                <div><dt>Staff</dt><dd>Several people can sell at once, each on their own device</dd></div>
+                <div><dt>To start</dt><dd>Log in on a website, with nothing to install</dd></div>
+              </dl>
+              <a href={LEDGER_DEMO} target="_blank" rel="noreferrer" className="button button-primary">Try the live demo</a>
+            </article>
+            <article>
+              <div className="version-shot offline">
+                <Img src="/images/ledger-online/sell.webp" alt="Recording a sale on a computer, with one carton of noodles, two loose pieces and a mudu of beans" />
+              </div>
+              <h3>Ledger Offline</h3>
+              <p>For shops with poor network, or owners who want the records kept in the shop.</p>
+              <dl>
+                <div><dt>Works on</dt><dd>One Windows computer</dd></div>
+                <div><dt>Internet</dt><dd>Not needed, except to send WhatsApp messages</dd></div>
+                <div><dt>Staff</dt><dd>Everyone shares the computer, each with their own login</dd></div>
+                <div><dt>To start</dt><dd>We help you install it on the shop's computer</dd></div>
+              </dl>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="button button-dark">Ask for the offline version</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="section on-light">
         <div className="shell">
           <h2>Three questions to answer before you lock up.</h2>

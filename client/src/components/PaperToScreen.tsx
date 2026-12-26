@@ -69,7 +69,7 @@ export default function PaperToScreen() {
         />
         <span className="paper-handle" aria-hidden="true"><ChevronsLeftRight size={20} /></span>
       </div>
-      <figcaption>Drag to compare a paper sales book with the Zorbit Ledger dashboard.</figcaption>
+      <figcaption>Drag to compare a paper sales book with Ledger Offline, as made for SUMC Security Doors.</figcaption>
     </figure>
   );
 }
