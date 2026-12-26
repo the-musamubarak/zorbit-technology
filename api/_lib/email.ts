@@ -2,9 +2,9 @@
  * Email notifications via Resend. Configure via env vars (see .env.example):
  *   RESEND_API_KEY, LEAD_NOTIFICATION_EMAIL, EMAIL_FROM
  *
- * If RESEND_API_KEY isn't configured, both functions silently no-op (with
- * a console warning) rather than throwing a missing mail setup should
- * never crash the inquiry endpoint.
+ * The team notification throws when it cannot be delivered, so the visitor is
+ * never told an inquiry was sent when nobody received it. The visitor
+ * auto-reply is a courtesy: its failure is only logged.
  */
 
 export type LeadNotificationInput = {
@@ -27,10 +27,7 @@ type ResendEmail = {
 
 async function sendResendEmail(email: ResendEmail): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.warn("[Email] RESEND_API_KEY not set emails will be skipped. Set it in your Vercel project's environment variables.");
-    return;
-  }
+  if (!apiKey) throw new Error("RESEND_API_KEY is not set");
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -53,13 +50,12 @@ async function sendResendEmail(email: ResendEmail): Promise<void> {
   }
 }
 
-/** Notifies the Zorbit team that a new inquiry came in. */
+/** Notifies the Zorbit team that a new inquiry came in. Throws if it is not delivered. */
 export async function sendLeadNotificationEmail(lead: LeadNotificationInput): Promise<void> {
   const to = process.env.LEAD_NOTIFICATION_EMAIL;
   const from = process.env.EMAIL_FROM;
   if (!to || !from) {
-    console.warn("[Email] LEAD_NOTIFICATION_EMAIL / EMAIL_FROM missing skipping team notification.");
-    return;
+    throw new Error("LEAD_NOTIFICATION_EMAIL or EMAIL_FROM is not set");
   }
 
   const lines = [
@@ -73,17 +69,13 @@ export async function sendLeadNotificationEmail(lead: LeadNotificationInput): Pr
     lead.details,
   ].join("\n");
 
-  try {
-    await sendResendEmail({
-      to,
-      from,
-      replyTo: lead.email,
-      subject: `New Zorbit project inquiry ${lead.name}`,
-      text: lines,
-    });
-  } catch (error) {
-    console.error("[Email] Failed to send lead notification:", error);
-  }
+  await sendResendEmail({
+    to,
+    from,
+    replyTo: lead.email,
+    subject: `New Zorbit project inquiry: ${lead.name}`,
+    text: lines,
+  });
 }
 
 /** Confirms receipt to the person who submitted the inquiry, setting a 24-hour reply expectation. */

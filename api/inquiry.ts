@@ -46,14 +46,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   };
 
   try {
-    // Both emails are best-effort see email.ts: a missing RESEND_API_KEY
-    // just logs a warning rather than throwing, so this still returns
-    // success as long as the request itself was valid.
+    // The team notification must succeed before the visitor sees "sent" or
+    // gets a confirmation email.
     const { sendLeadAutoReplyEmail, sendLeadNotificationEmail } = await import("./_lib/email.js");
-    await Promise.all([sendLeadNotificationEmail(input), sendLeadAutoReplyEmail(input)]);
+    await sendLeadNotificationEmail(input);
+    await sendLeadAutoReplyEmail(input);
     return res.status(200).json({ success: true });
   } catch (error) {
     console.error("[api/inquiry] Unexpected failure:", error);
-    return res.status(500).json({ error: "Something went wrong sending your inquiry." });
+    return res.status(502).json({ error: "Your inquiry could not be delivered." });
   }
 }
