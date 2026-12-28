@@ -11,6 +11,8 @@ export type Project = {
   result: string;
   tools: string[];
   images?: { src: string; alt: string }[];
+  /** Wide pictures shown full width below the gallery. */
+  details?: { src: string; alt: string }[];
   liveUrl?: string;
   liveLabel?: string;
 };
@@ -99,6 +101,29 @@ export const projects: Project[] = [
       { src: "/images/topup-hub-2.webp", alt: "TopUp Hub VTU application screenshot 2" },
       { src: "/images/topup-hub-3.webp", alt: "TopUp Hub VTU application screenshot 3" },
     ],
+  },
+  {
+    slug: "my-deen-companion",
+    name: "My Deen Companion",
+    kind: "Quran and prayer app for Android",
+    cover: "/images/deen/card.webp",
+    title: "The Quran, prayer times and daily duas in one app.",
+    intro: "My Deen Companion is a free Android app designed and built by Zorbit's founder, Musa Mubarak Abdulaziz. It has no ads and needs no account.",
+    problem: "Reading the Quran, checking prayer times, finding the Qibla and keeping up with daily duas often means moving between several apps. Someone learning to read also needs to know which word the reciter has reached, and what that word means.",
+    approach: "The reader highlights each word as it is recited, and tapping a word shows its meaning, grammar, root and tajweed rules. Prayer times follow the phone's location, the adhan can sound even when the phone is on silent, and the Qibla screen vibrates when you face the Kaaba. Hadith, duas and azkar are arranged by topic. The texts are stored in the app, so they open without internet.",
+    result: "The app is on Google Play for Android 7.0 and later. Names, bookmarks and reading history stay on the user's own phone.",
+    tools: ["React and TypeScript", "Capacitor for Android", "Offline texts", "Adhan and reminders"],
+    images: [
+      { src: "/images/deen/today.webp", alt: "Today screen with a countdown to Maghrib and the last verse read" },
+      { src: "/images/deen/highlight.webp", alt: "Quran reader with the word being recited highlighted" },
+      { src: "/images/deen/prayer.webp", alt: "Prayer times for Abuja" },
+    ],
+    details: [
+      { src: "/images/deen/words.webp", alt: "Word study panel showing meaning, pronunciation, word family and a letter guide" },
+      { src: "/images/deen/qibla.webp", alt: "Qibla compass turning towards the Kaaba, lit up when facing it, and in dark mode" },
+    ],
+    liveUrl: "https://play.google.com/store/apps/details?id=com.deencompanion.app",
+    liveLabel: "Get it on Google Play",
   },
 ];
 

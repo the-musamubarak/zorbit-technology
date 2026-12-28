@@ -32,7 +32,7 @@ const testimonials = [
   { name: "Musa Abdulaziz Adaba", role: "Author and businessman, Abuja", quote: "What stood out about the Universal Skill Academy website is how clearly it speaks to different people at once.", href: "/case-studies/universal-skill-academy" },
 ];
 
-const more = ["writers-support-services", "universal-skill-academy", "topup-hub"]
+const more = ["my-deen-companion", "writers-support-services", "universal-skill-academy", "topup-hub"]
   .map((slug) => projects.find((project) => project.slug === slug)!);
 
 export default function Home() {

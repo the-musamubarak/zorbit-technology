@@ -150,5 +150,29 @@
  "/images/ledger-online/today.webp": [
   1440,
   1012
+ ],
+ "/images/deen/today.webp": [
+  640,
+  1280
+ ],
+ "/images/deen/highlight.webp": [
+  640,
+  1280
+ ],
+ "/images/deen/prayer.webp": [
+  640,
+  1280
+ ],
+ "/images/deen/words.webp": [
+  1600,
+  669
+ ],
+ "/images/deen/qibla.webp": [
+  956,
+  646
+ ],
+ "/images/deen/card.webp": [
+  1200,
+  675
  ]
 }

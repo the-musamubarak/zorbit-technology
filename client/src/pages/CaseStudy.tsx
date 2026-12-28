@@ -11,7 +11,7 @@ export default function CaseStudy() {
   if (!study) return <NotFound />;
 
   const images = study.images ?? [{ src: study.cover, alt: `${study.name} home page` }];
-  const isPhone = study.slug === "topup-hub";
+  const isPhone = ["topup-hub", "my-deen-companion"].includes(study.slug);
 
   return (
     <SiteShell title={`${study.name} | Zorbit Technology`} description={study.intro}>
@@ -32,6 +32,7 @@ export default function CaseStudy() {
         <div className={`shell gallery${isPhone ? " is-phone" : ""}${study.slug === "iconium" ? " is-mixed" : ""}`}>
           {images.map((image, index) => <Img key={image.src} src={image.src} alt={image.alt} className="screen" eager={index === 0} />)}
         </div>
+        {study.details && <div className="shell gallery details">{study.details.map((image) => <Img key={image.src} src={image.src} alt={image.alt} className="screen" />)}</div>}
       </section>
 
       <section className="section on-light">
