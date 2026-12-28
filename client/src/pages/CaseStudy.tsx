@@ -11,7 +11,7 @@ export default function CaseStudy() {
   if (!study) return <NotFound />;
 
   const images = study.images ?? [{ src: study.cover, alt: `${study.name} home page` }];
-  const isPhone = study.slug === "topup-hub";
+  const isPhone = ["topup-hub", "my-deen-companion"].includes(study.slug);
 
   return (
     <SiteShell title={`${study.name} | Zorbit Technology`} description={study.intro}>
