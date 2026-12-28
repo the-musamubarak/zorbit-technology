@@ -32,7 +32,6 @@ export default function CaseStudy() {
         <div className={`shell gallery${isPhone ? " is-phone" : ""}${study.slug === "iconium" ? " is-mixed" : ""}`}>
           {images.map((image, index) => <Img key={image.src} src={image.src} alt={image.alt} className="screen" eager={index === 0} />)}
         </div>
-        {study.details && <div className="shell gallery details">{study.details.map((image) => <Img key={image.src} src={image.src} alt={image.alt} className="screen" />)}</div>}
       </section>
 
       <section className="section on-light">
