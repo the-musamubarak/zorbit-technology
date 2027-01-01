@@ -9,6 +9,7 @@ export type Project = {
   problem: string;
   approach: string;
   result: string;
+  /** Heading above the result, when nothing has changed for a client yet. */ resultTitle?: string;
   tools: string[];
   images?: { src: string; alt: string }[];
   liveUrl?: string;
@@ -33,6 +34,27 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://iconium-store-mu.vercel.app",
     liveLabel: "Visit the ICONIUM store",
+  },
+  {
+    slug: "litremark",
+    name: "Litremark",
+    kind: "Operations software for petroleum haulage",
+    cover: "/images/litremark/cover.webp",
+    title: "Know where every litre went.",
+    intro: "Litremark is our operations app for companies that move petroleum products by road. It follows each tanker load from the depot to the customer and shows what went missing on the way.",
+    problem: "A tanker leaves the depot with 33,000 litres and arrives with a little less. Some loss is normal and some is theft. When trips, deliveries, vehicle papers and driver licences are kept in separate books, nobody can tell which is which, or which vehicle should not be on the road.",
+    approach: "Each load is measured twice, and anything beyond the normal loss for that product waits for review. Suspected theft must be investigated before anyone can approve the delivery. The person who requests a trip cannot approve it, and expired papers or an open safety fault stop a vehicle from leaving. A 3D satellite map shows where each trip should be by now, and new theft reports and incidents appear on it as soon as they are saved.",
+    resultTitle: "Where it stands",
+    result: "Litremark is a working demo built by Zorbit, and every record in it is made up. Open it as an administrator, an operations manager or a dispatch officer, with no password. You get a private copy to change as you like. Vehicle positions come from the trip schedule, and GPS trackers can be added for a real fleet.",
+    tools: ["Live 3D map", "Trip approvals", "Loss and theft tracking", "Vehicle and driver records", "Audit log"],
+    images: [
+      { src: "/images/litremark/landing.webp", alt: "Litremark opening page, with tankers moving along a map of Nigerian highways" },
+      { src: "/images/litremark/dashboard.webp", alt: "Dashboard with 150 vehicles by status and the problems that need attention" },
+      { src: "/images/litremark/map.webp", alt: "3D satellite map of Nigeria with depots, vehicles on highways and theft by state" },
+      { src: "/images/litremark/losses.webp", alt: "Losses page with the value of shortages, their trend and their causes" },
+    ],
+    liveUrl: "https://haulage-operations.vercel.app",
+    liveLabel: "Try the live demo",
   },
   {
     slug: "writers-support-services",

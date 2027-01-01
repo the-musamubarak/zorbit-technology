@@ -38,7 +38,7 @@ export default function CaseStudy() {
         <div className="shell story">
           <div><h2>The problem</h2><p>{study.problem}</p></div>
           <div><h2>What we built</h2><p>{study.approach}</p><ul>{study.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>
-          <div><h2>What changed</h2><p>{study.result}</p></div>
+          <div><h2>{study.resultTitle ?? "What changed"}</h2><p>{study.result}</p></div>
         </div>
       </section>
       <ClosingCta title="Have something similar to build?" text="Tell us what you want it to do. We will ask a few questions, then send a scope and a clear price." />

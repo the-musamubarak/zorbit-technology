@@ -122,6 +122,17 @@ export default function Home() {
               <span className="link-text">Read the ICONIUM story</span>
             </div>
           </Link>
+          <Link href="/case-studies/litremark" className="feature">
+            <div className="feature-shots">
+              <Img src="/images/litremark/landing.webp" alt="Litremark opening page, with tankers moving along a map of Nigerian highways" />
+              <Img src="/images/litremark/phone.webp" alt="Litremark dashboard on a phone" />
+            </div>
+            <div className="feature-copy">
+              <h3>Litremark</h3>
+              <p>Operations software for petroleum haulage. It follows each tanker load on a live 3D map and shows what went missing on the way.</p>
+              <span className="link-text">See how Litremark works</span>
+            </div>
+          </Link>
           <div className="project-row">
             {more.map((project) => (
               <Link href={`/case-studies/${project.slug}`} key={project.slug} className="project">

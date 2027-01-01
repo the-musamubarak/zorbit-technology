@@ -178,5 +178,37 @@
  "/images/deen/azkar.webp": [
   640,
   1280
+ ],
+ "/images/litremark/cover.webp": [
+  1440,
+  810
+ ],
+ "/images/litremark/dashboard.webp": [
+  1440,
+  900
+ ],
+ "/images/litremark/dispatch.webp": [
+  1440,
+  900
+ ],
+ "/images/litremark/landing.webp": [
+  1440,
+  900
+ ],
+ "/images/litremark/load.webp": [
+  1440,
+  900
+ ],
+ "/images/litremark/losses.webp": [
+  1440,
+  900
+ ],
+ "/images/litremark/map.webp": [
+  1440,
+  900
+ ],
+ "/images/litremark/phone.webp": [
+  780,
+  1688
  ]
 }
