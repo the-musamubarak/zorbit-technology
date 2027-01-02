@@ -16,8 +16,8 @@ export default function LedgerCaseStudy() {
         <div className="shell">
           <Link href="/work" className="back">All work</Link>
           <div className="head-split">
-            <h1>From paper ledgers to peace of mind.</h1>
-            <p>Alhaji Usman runs a security doors and wallpaper shop in Panteka, Kaduna. Stock, sales and customer debts were kept on paper. Today he opens one desktop app and sees what is in the shop, what sold and who still owes him money.</p>
+            <h1>How a door shop in Kaduna moved off paper.</h1>
+            <p>Alhaji Usman runs a security doors and wallpaper shop in Panteka, Kaduna. He used to keep stock, sales and customer debts on paper. Now he opens one desktop app to see what is in the shop, what sold and who still owes him money.</p>
           </div>
         </div>
       </section>
@@ -33,15 +33,15 @@ export default function LedgerCaseStudy() {
         <div className="shell split">
           <h2>A busy shop with high-value stock</h2>
           <div className="prose">
-            <p>Doors are not small purchases: in the system's catalogue, prices run from ₦58,000 for a steel door up to ₦250,000 for a double door. Every unit that is miscounted, mispriced or sold on credit and forgotten is real money.</p>
-            <p>We set the design goals from the start: a tool the team can learn in a day, that works without internet or a monthly subscription, and that lets the owner see the whole business on one screen instead of piecing it together from paper.</p>
+            <p>Doors are expensive. In the shop's catalogue, prices run from ₦58,000 for a steel door to ₦250,000 for a double door. One door miscounted, or sold on credit and forgotten, is a big loss.</p>
+            <p>From the start, we wanted an app the team could learn in a day. It had to work without internet or a monthly subscription, and show the owner the whole business on one screen.</p>
           </div>
         </div>
       </section>
 
       <section className="section on-white">
         <div className="shell">
-          <h2>Paper fails quietly, and the owner pays</h2>
+          <h2>What goes wrong with paper records</h2>
           <dl className="facts-grid">{pains.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
         </div>
       </section>

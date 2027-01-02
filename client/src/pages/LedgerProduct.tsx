@@ -82,7 +82,7 @@ export default function LedgerProduct() {
           </div>
         </div>
       </section>
-      <ClosingCta title="Still running on paper or memory?" text="Tell us how you track stock, sales and debts today, and we will show you how Zorbit Ledger could fit." />
+      <ClosingCta title="Still running on paper or memory?" text="Tell us how you track stock, sales and debts today, and we will show you how it would work in Zorbit Ledger." />
     </SiteShell>
   );
 }
