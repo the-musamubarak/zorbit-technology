@@ -118,7 +118,7 @@ export default function Home() {
             </div>
             <div className="feature-copy">
               <h3>Litremark</h3>
-              <p>Operations software for petroleum haulage. It follows each tanker load on a live 3D map and shows what went missing on the way.</p>
+              <p>Software for companies that haul petroleum products. It follows each tanker on a 3D map and shows how much fuel went missing on the way.</p>
               <span className="link-text">See how Litremark works</span>
             </div>
           </Link>
